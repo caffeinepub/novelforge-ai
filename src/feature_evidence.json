@@ -1,0 +1,187 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-novel-generation-interface-where-users-can-input-a-prompt-and-generate-a-full-novel-using-ai-the-interface-should-display-the-generated-content-in-a-readable-format-with-the-ability-to-edit-the-text-after-generation",
+      "featureTitle": "Create a novel generation interface where users can input a prompt and generate a full novel using AI. The interface should display the generated content in a readable format with the ability to edit the text after generation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/NovelGeneratorPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-grammar-and-spelling-checker-that-analyzes-the-novel-text-and-highlights-errors-with-suggestions-for-corrections",
+      "featureTitle": "Implement a grammar and spelling checker that analyzes the novel text and highlights errors with suggestions for corrections.",
+      "files": [
+        "frontend/src/components/GrammarChecker.tsx",
+        "frontend/src/pages/NovelGeneratorPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-novel-export-functionality-that-allows-users-to-download-their-novels-in-both-pdf-and-epub-formats",
+      "featureTitle": "Add novel export functionality that allows users to download their novels in both PDF and EPUB formats.",
+      "files": [
+        "frontend/src/components/ExportButtons.tsx",
+        "frontend/src/pages/MyNovelsPage.tsx",
+        "frontend/src/pages/NovelGeneratorPage.tsx",
+        "frontend/src/utils/exportNovel.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-summary-generation-feature-that-produces-a-description-or-synopsis-of-the-novel-with-the-ability-to-copy-the-generated-summary-to-clipboard",
+      "featureTitle": "Create a summary generation feature that produces a description or synopsis of the novel, with the ability to copy the generated summary to clipboard.",
+      "files": [
+        "frontend/src/components/SummaryGenerator.tsx",
+        "frontend/src/pages/NovelGeneratorPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-novel-storage-system-that-persists-saved-novels-in-the-backend-allowing-users-to-view-a-list-of-their-stored-novels-open-them-for-editing-and-delete-them",
+      "featureTitle": "Implement a novel storage system that persists saved novels in the backend, allowing users to view a list of their stored novels, open them for editing, and delete them.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/NovelCard.tsx",
+        "frontend/src/components/SaveNovelDialog.tsx",
+        "frontend/src/pages/MyNovelsPage.tsx",
+        "frontend/src/pages/NovelGeneratorPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-sign-up-and-login-pages-with-internet-identity-authentication-include-a-password-visibility-toggle-and-password-reset-functionality-on-the-login-page",
+      "featureTitle": "Create sign up and login pages with Internet Identity authentication. Include a password visibility toggle and password reset functionality on the login page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupDialog.tsx",
+        "frontend/src/pages/LoginPage.tsx",
+        "frontend/src/pages/SignUpPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-configure-the-application-as-a-progressive-web-app-pwa-with-installation-support-including-service-worker-registration-and-web-app-manifest",
+      "featureTitle": "Configure the application as a Progressive Web App (PWA) with installation support, including service worker registration and web app manifest.",
+      "files": [
+        "frontend/index.html",
+        "frontend/public/manifest.json",
+        "frontend/public/service-worker.js",
+        "frontend/src/App.tsx",
+        "frontend/src/components/InstallPrompt.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/utils/registerServiceWorker.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-and-implement-a-visually-striking-app-interface-with-a-creative-color-scheme-that-evokes-literary-creativity-and-intelligence-use-a-modern-sophisticated-palette-with-warm-accent-colors-elegant-typography-and-clean-spacing-to-create-an-inspiring-writing-environment",
+      "featureTitle": "Design and implement a visually striking app interface with a creative color scheme that evokes literary creativity and intelligence. Use a modern, sophisticated palette with warm accent colors, elegant typography, and clean spacing to create an inspiring writing environment.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "AI novel writing app that generates novels from prompts, includes grammar/spelling checker, PDF/EPUB downloads, summary generation, novel storage, authentication with password reset, and PWA support",
+  "architectural_notes": [
+    "Free-to-use model with no payment requirements",
+    "Authentication system with password management",
+    "PWA-capable architecture for installation"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- App favicon featuring a quill pen and sparkles in a modern minimalist style with gradient colors (favicon.dim_512x512.png)\n- Hero background image with abstract literary elements like flowing text, book pages, and light particles creating an inspiring atmosphere (hero-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-novel-generation-interface-where-users-can-input-a-prompt-and-generate-a-full-novel-using-ai-the-interface-should-display-the-generated-content-in-a-readable-format-with-the-ability-to-edit-the-text-after-generation",
+      "title": "Create a novel generation interface where users can input a prompt and generate a full novel using AI. The interface should display the generated content in a readable format with the ability to edit the text after generation.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-grammar-and-spelling-checker-that-analyzes-the-novel-text-and-highlights-errors-with-suggestions-for-corrections",
+      "title": "Implement a grammar and spelling checker that analyzes the novel text and highlights errors with suggestions for corrections.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-novel-export-functionality-that-allows-users-to-download-their-novels-in-both-pdf-and-epub-formats",
+      "title": "Add novel export functionality that allows users to download their novels in both PDF and EPUB formats.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-summary-generation-feature-that-produces-a-description-or-synopsis-of-the-novel-with-the-ability-to-copy-the-generated-summary-to-clipboard",
+      "title": "Create a summary generation feature that produces a description or synopsis of the novel, with the ability to copy the generated summary to clipboard.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-novel-storage-system-that-persists-saved-novels-in-the-backend-allowing-users-to-view-a-list-of-their-stored-novels-open-them-for-editing-and-delete-them",
+      "title": "Implement a novel storage system that persists saved novels in the backend, allowing users to view a list of their stored novels, open them for editing, and delete them.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-sign-up-and-login-pages-with-internet-identity-authentication-include-a-password-visibility-toggle-and-password-reset-functionality-on-the-login-page",
+      "title": "Create sign up and login pages with Internet Identity authentication. Include a password visibility toggle and password reset functionality on the login page.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-configure-the-application-as-a-progressive-web-app-pwa-with-installation-support-including-service-worker-registration-and-web-app-manifest",
+      "title": "Configure the application as a Progressive Web App (PWA) with installation support, including service worker registration and web app manifest.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-implement-a-visually-striking-app-interface-with-a-creative-color-scheme-that-evokes-literary-creativity-and-intelligence-use-a-modern-sophisticated-palette-with-warm-accent-colors-elegant-typography-and-clean-spacing-to-create-an-inspiring-writing-environment",
+      "title": "Design and implement a visually striking app interface with a creative color scheme that evokes literary creativity and intelligence. Use a modern, sophisticated palette with warm accent colors, elegant typography, and clean spacing to create an inspiring writing environment.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "AI novel generation from user prompts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Grammar and spelling checker",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Novel download in PDF and EPUB formats",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Generate and copy novel summaries/descriptions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Novel storage system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Sign up and login with password visibility toggle and reset",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "PWA installation support",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Generate app favicon and name",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "NovelForge AI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

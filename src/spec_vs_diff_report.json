@@ -1,0 +1,61 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-18T23:03:43.498Z",
+  "summary": "The implementation covers most core requirements with Internet Identity authentication, novel storage/management, export functionality (PDF/EPUB), summary generation, and a styled interface. However, REQ-6 contains acceptance criteria (password visibility toggle and password reset) that do not apply to Internet Identity authentication, and REQ-7 (PWA) is missing critical implementation files (service worker and manifest).",
+  "missing_requirements": [
+    {
+      "id": "REQ-7",
+      "requirement": "Configure the application as a Progressive Web App (PWA) with installation support, including service worker registration and web app manifest",
+      "reason": "While InstallPrompt.tsx handles the install UI, no service worker file or web app manifest file is present in the diff. Service worker registration and manifest configuration are core PWA requirements.",
+      "evidence": [
+        "frontend/src/components/InstallPrompt.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Password visibility toggle and password reset functionality in REQ-6 acceptance criteria",
+      "reason": "REQ-6 specifies Internet Identity authentication, which is passwordless and does not support password visibility toggles or reset functionality. The implementation correctly uses Internet Identity (LoginPage.tsx, SignUpPage.tsx), but the acceptance criteria contradict the authentication method. These AC are not implementable and should not have been in the spec.",
+      "evidence": [
+        "frontend/src/pages/LoginPage.tsx",
+        "frontend/src/pages/SignUpPage.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/manifest.json",
+    "frontend/public/service-worker.js",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ExportButtons.tsx",
+    "frontend/src/components/GrammarChecker.tsx",
+    "frontend/src/components/InstallPrompt.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/NovelCard.tsx",
+    "frontend/src/components/NovelViewDialog.tsx",
+    "frontend/src/components/ProfileSetupDialog.tsx",
+    "frontend/src/components/SaveNovelDialog.tsx",
+    "frontend/src/components/SummaryGenerator.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/MyNovelsPage.tsx",
+    "frontend/src/pages/NovelGeneratorPage.tsx",
+    "frontend/src/pages/SignUpPage.tsx",
+    "frontend/src/utils/exportNovel.ts",
+    "frontend/src/utils/registerServiceWorker.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

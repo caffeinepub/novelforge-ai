@@ -1,0 +1,179 @@
+{
+  "kind": "build_request",
+  "title": "Build AI novel writing app with authentication, storage, and export features",
+  "projectName": "NovelForge AI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a novel generation interface where users can input a prompt and generate a full novel using AI. The interface should display the generated content in a readable format with the ability to edit the text after generation.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a ai novel writing app that writes novels with ai from prompt"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can input a text prompt describing their novel idea",
+        "System generates novel content based on the prompt",
+        "Generated novel text is displayed in an editable text area",
+        "Generation process shows loading state"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a grammar and spelling checker that analyzes the novel text and highlights errors with suggestions for corrections.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add grammar and spelling checker"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Grammar and spelling errors are detected in the novel text",
+        "Errors are visually highlighted in the text",
+        "Users can see correction suggestions",
+        "Users can apply suggested corrections"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add novel export functionality that allows users to download their novels in both PDF and EPUB formats.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make novels download able in pdf and epub"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can download novels as PDF files",
+        "Users can download novels as EPUB files",
+        "Downloaded files contain the complete novel text with proper formatting",
+        "File names include the novel title or a default name"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a summary generation feature that produces a description or synopsis of the novel, with the ability to copy the generated summary to clipboard.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make summary of description of novels able to be generated and copied"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can generate a summary/description of their novel",
+        "Generated summary is displayed in the interface",
+        "Users can copy the summary to clipboard with a single click",
+        "Success feedback is shown after copying"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a novel storage system that persists saved novels in the backend, allowing users to view a list of their stored novels, open them for editing, and delete them.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add a place to store novels"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can save novels with a title",
+        "Saved novels are stored persistently in the backend",
+        "Users can view a list of all their saved novels",
+        "Users can open a saved novel to view and edit",
+        "Users can delete novels from storage"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create sign up and login pages with Internet Identity authentication. Include a password visibility toggle and password reset functionality on the login page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add sign up and login page with option to see password and password reset"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sign up page allows new users to create accounts using Internet Identity",
+        "Login page allows existing users to authenticate",
+        "Password visibility toggle is available on login form",
+        "Password reset functionality is accessible from login page",
+        "Users are redirected to main app after successful authentication"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Configure the application as a Progressive Web App (PWA) with installation support, including service worker registration and web app manifest.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "add pwa installation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App can be installed as a PWA on supported devices",
+        "Service worker is registered for offline capabilities",
+        "Web app manifest is configured with app metadata",
+        "Install prompt appears for eligible users"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design and implement a visually striking app interface with a creative color scheme that evokes literary creativity and intelligence. Use a modern, sophisticated palette with warm accent colors, elegant typography, and clean spacing to create an inspiring writing environment.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme is cohesive and professional",
+        "Typography choices support readability for long-form content",
+        "Interface layout is clean and distraction-free",
+        "Visual theme is consistently applied across all pages"
+      ]
+    }
+  ],
+  "constraints": [
+    "App must be free to use with no payment integration",
+    "Authentication must use Internet Identity (no custom password system)",
+    "All novel data must be stored in the backend canister",
+    "Frontend must use React, Tailwind CSS, and Shadcn components"
+  ],
+  "nonGoals": [
+    "Payment processing or premium features",
+    "Social sharing or collaboration features",
+    "Multiple AI model selection",
+    "Custom authentication beyond Internet Identity",
+    "Real-time collaborative editing"
+  ],
+  "imageRequirements": {
+    "required": [
+      "App favicon featuring a quill pen and sparkles in a modern minimalist style with gradient colors (favicon.dim_512x512.png)",
+      "Hero background image with abstract literary elements like flowing text, book pages, and light particles creating an inspiring atmosphere (hero-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "NovelForge AI - Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create novel generation interface with prompt input, AI generation, and editable display",
+      "acceptanceCriteria": [
+        "Users can input a text prompt describing their novel idea",
+        "System generates novel content based on the prompt",
+        "Generated novel text is displayed in an editable text area",
+        "Generation process shows loading state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/NovelGeneratorPage.tsx",
+          "operation": "create",
+          "description": "Create the main novel generation page with a prompt input form, generate button, and editable textarea for displaying generated content. Include loading states during generation. Use the http-outcalls component to call an AI service API (such as OpenAI or similar) to generate novel content from the user's prompt. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGenerateNovel.ts",
+          "operation": "create",
+          "description": "Create a React hook that handles novel generation using the backend's HTTP outcall capability. Make a call to the backend which will use the http-outcalls component to request AI-generated content. Return loading state, error handling, and generated content."
+        },
+        {
+          "path": "frontend/src/components/NovelEditor.tsx",
+          "operation": "create",
+          "description": "Create an editable text component for displaying and editing novel content. Use a textarea or rich text editor with proper styling for readability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /generate pointing to NovelGeneratorPage and include it in the navigation menu for authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement grammar and spelling checker with error highlighting and correction suggestions",
+      "acceptanceCriteria": [
+        "Grammar and spelling errors are detected in the novel text",
+        "Errors are visually highlighted in the text",
+        "Users can see correction suggestions",
+        "Users can apply suggested corrections"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GrammarChecker.tsx",
+          "operation": "create",
+          "description": "Create a grammar and spelling checker component that analyzes text and highlights errors. Integrate a client-side grammar checking library (such as languagetool or similar) to detect errors. Display inline error highlights and show correction suggestions in a popover or tooltip."
+        },
+        {
+          "path": "frontend/src/hooks/useGrammarCheck.ts",
+          "operation": "create",
+          "description": "Create a hook that interfaces with a grammar checking library or service to analyze text and return error positions, types, and suggestions."
+        },
+        {
+          "path": "frontend/src/pages/NovelGeneratorPage.tsx",
+          "operation": "modify",
+          "description": "Integrate the GrammarChecker component into the novel editor area, allowing users to toggle grammar checking on/off and apply corrections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add novel export functionality for PDF and EPUB formats",
+      "acceptanceCriteria": [
+        "Users can download novels as PDF files",
+        "Users can download novels as EPUB files",
+        "Downloaded files contain the complete novel text with proper formatting",
+        "File names include the novel title or a default name"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/exportNovel.ts",
+          "operation": "create",
+          "description": "Create export utility functions for generating PDF and EPUB files from novel text. Use libraries like jsPDF for PDF generation and epub-gen-memory or jszip for EPUB generation. Include proper formatting and use the novel title for the filename."
+        },
+        {
+          "path": "frontend/src/components/ExportButtons.tsx",
+          "operation": "create",
+          "description": "Create a component with export buttons for PDF and EPUB formats. Trigger the export utility functions when clicked and handle download initiation."
+        },
+        {
+          "path": "frontend/src/pages/NovelGeneratorPage.tsx",
+          "operation": "modify",
+          "description": "Add the ExportButtons component to the novel editor interface, positioned near the save/edit controls."
+        },
+        {
+          "path": "frontend/src/pages/MyNovelsPage.tsx",
+          "operation": "modify",
+          "description": "Add export buttons to each novel in the list view, allowing users to export saved novels directly from the library page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create summary generation feature with clipboard copy functionality",
+      "acceptanceCriteria": [
+        "Users can generate a summary/description of their novel",
+        "Generated summary is displayed in the interface",
+        "Users can copy the summary to clipboard with a single click",
+        "Success feedback is shown after copying"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGenerateSummary.ts",
+          "operation": "create",
+          "description": "Create a hook that calls the backend to generate a novel summary using AI. The backend will use the http-outcalls component to request summary generation from an AI service. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SummaryGenerator.tsx",
+          "operation": "create",
+          "description": "Create a component that displays a generate summary button, shows the generated summary text, and includes a copy-to-clipboard button with success feedback using a toast notification."
+        },
+        {
+          "path": "frontend/src/pages/NovelGeneratorPage.tsx",
+          "operation": "modify",
+          "description": "Integrate the SummaryGenerator component into the novel editor page, positioned below or alongside the main content area."
+        },
+        {
+          "path": "frontend/src/hooks/useClipboard.ts",
+          "operation": "create",
+          "description": "Create a reusable hook for copying text to clipboard with success/error handling and feedback state management."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement novel storage UI with list view, open, and delete capabilities",
+      "acceptanceCriteria": [
+        "Users can save novels with a title",
+        "Saved novels are stored persistently in the backend",
+        "Users can view a list of all their saved novels",
+        "Users can open a saved novel to view and edit",
+        "Users can delete novels from storage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MyNovelsPage.tsx",
+          "operation": "create",
+          "description": "Create a page that displays a list of the user's saved novels. Use the backend's getMyNovels method to fetch the list. Show novel titles, summaries, and action buttons for opening and deleting each novel."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveNovel.ts",
+          "operation": "create",
+          "description": "Create a mutation hook that calls the backend saveNovel method to persist a novel with title, content, and summary."
+        },
+        {
+          "path": "frontend/src/hooks/useDeleteNovel.ts",
+          "operation": "create",
+          "description": "Create a mutation hook that calls the backend deleteNovel method with proper error handling and optimistic updates."
+        },
+        {
+          "path": "frontend/src/hooks/useMyNovels.ts",
+          "operation": "create",
+          "description": "Create a query hook that fetches the user's novels using the backend getMyNovels method and handles loading/error states."
+        },
+        {
+          "path": "frontend/src/components/NovelCard.tsx",
+          "operation": "create",
+          "description": "Create a card component for displaying individual novels in the list with title, summary preview, and action buttons for opening and deleting."
+        },
+        {
+          "path": "frontend/src/components/SaveNovelDialog.tsx",
+          "operation": "create",
+          "description": "Create a dialog component that prompts users to enter a novel title when saving. Include validation and submission to the useSaveNovel hook."
+        },
+        {
+          "path": "frontend/src/pages/NovelGeneratorPage.tsx",
+          "operation": "modify",
+          "description": "Add a save button that opens the SaveNovelDialog, allowing users to save their generated/edited novel with a title."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /my-novels pointing to MyNovelsPage and include it in the navigation menu for authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create authentication pages with Internet Identity integration",
+      "acceptanceCriteria": [
+        "Sign up page allows new users to create accounts using Internet Identity",
+        "Login page allows existing users to authenticate",
+        "Password visibility toggle is available on login form",
+        "Password reset functionality is accessible from login page",
+        "Users are redirected to main app after successful authentication"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Create a login page that uses the authorization component's Internet Identity integration via the useInternetIdentity hook. Note: Internet Identity does not use traditional passwords, so the password visibility toggle and reset functionality should be informational UI elements that explain the passwordless authentication flow. Include a button to trigger II authentication and redirect authenticated users to the main app."
+        },
+        {
+          "path": "frontend/src/pages/SignUpPage.tsx",
+          "operation": "create",
+          "description": "Create a sign-up page that also uses Internet Identity authentication. Since II handles account creation automatically, this page should explain the process and trigger the same login flow. After successful authentication, check if the user has a profile; if not, show the profile setup dialog."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Create a dialog component that prompts first-time users to enter their name after authentication. Use the authorization component's getCallerUserProfile and saveCallerUserProfile methods. Follow the component's guidance to prevent modal flash by checking isFetched state before showing the dialog."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a query hook for fetching the current user's profile following the authorization component's pattern. Return isLoading that accounts for actor loading state and isFetched for proper modal display logic."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a mutation hook that calls the backend saveCallerUserProfile method to persist the user's profile data."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for /login and /signup pointing to LoginPage and SignUpPage. Implement authentication guards that redirect unauthenticated users to the login page and show the ProfileSetupDialog for authenticated users without profiles."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button component following the authorization component's example pattern. Use the useInternetIdentity hook, handle login/logout actions, and clear the query cache on logout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Configure Progressive Web App with service worker and manifest",
+      "acceptanceCriteria": [
+        "App can be installed as a PWA on supported devices",
+        "Service worker is registered for offline capabilities",
+        "Web app manifest is configured with app metadata",
+        "Install prompt appears for eligible users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/manifest.json",
+          "operation": "create",
+          "description": "Create a web app manifest file with app metadata including name 'NovelForge AI', short_name, description, theme colors, background color, display mode 'standalone', start_url, and icon references to the generated favicon at frontend/public/assets/generated/favicon.dim_512x512.png in multiple sizes (192x192, 512x512)."
+        },
+        {
+          "path": "frontend/public/service-worker.js",
+          "operation": "create",
+          "description": "Create a service worker that implements caching strategies for offline support. Cache static assets, API responses, and provide fallback content when offline."
+        },
+        {
+          "path": "frontend/src/utils/registerServiceWorker.ts",
+          "operation": "create",
+          "description": "Create a utility function to register the service worker with proper error handling and update notifications."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Import and call the service worker registration utility on app initialization."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add manifest link tag pointing to /manifest.json and meta tags for theme color and mobile app configuration. Update favicon link to reference the generated favicon at frontend/public/assets/generated/favicon.dim_512x512.png."
+        },
+        {
+          "path": "frontend/src/components/InstallPrompt.tsx",
+          "operation": "create",
+          "description": "Create a component that detects PWA install eligibility and shows an install prompt banner or button to users who can install the app."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add the InstallPrompt component to the app layout so eligible users see the installation option."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design visually striking interface with creative literary theme",
+      "acceptanceCriteria": [
+        "Color scheme is cohesive and professional",
+        "Typography choices support readability for long-form content",
+        "Interface layout is clean and distraction-free",
+        "Visual theme is consistently applied across all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define a sophisticated color palette with warm accent colors (deep purples, rich golds, elegant teals) for literary creativity. Set CSS custom properties for primary, secondary, accent, and neutral colors. Configure elegant typography with improved font stacks for readability. Include the generated hero background image at frontend/public/assets/generated/hero-bg.dim_1920x1080.png as a CSS background for hero sections."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration with custom colors matching the literary theme (e.g., literary-purple, creative-gold, wisdom-teal). Add custom font families for headings and body text that support long-form reading. Configure spacing scale for clean, breathable layouts."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that wraps all pages with consistent navigation, header, and footer. Apply the visual theme consistently including background colors, spacing, and typography. Include the LoginButton in the header."
+        },
+        {
+          "path": "frontend/src/components/Hero.tsx",
+          "operation": "create",
+          "description": "Create a hero component for the landing/home area with inspiring copy about AI novel writing. Use the generated hero background image at frontend/public/assets/generated/hero-bg.dim_1920x1080.png as the background with proper overlay for text readability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent visual theme across the application."
+        }
+      ]
+    }
+  ]
+}
